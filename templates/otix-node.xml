@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>otix-node</Name>
+  <Repository>ghcr.io/dksilv4/otix-node:latest</Repository>
+  <Registry>https://ghcr.io/dksilv4/otix-node</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dksilv4/otix-releases/issues</Support>
+  <Project>https://otix.app</Project>
+  <TemplateURL>https://raw.githubusercontent.com/dksilv4/otix-releases/main/templates/otix-node.xml</TemplateURL>
+  <ExtraParams>--health-cmd="curl -fsS http://127.0.0.1:8090/health || exit 1" --health-interval=30s --health-timeout=5s --health-retries=3 --health-start-period=10s</ExtraParams>
+  <Requires>After the first start, read the pairing code in the container log and enter it in Otix (Settings > Nodes), or use the Claim PIN or Account Login in the node WebUI. Then add /movies, /shows and /music as library folders in Otix. Point Otix Cloud URL at your own otix-stack (http://UNRAID-IP:3000) to link to a self-hosted instance. Guide: https://github.com/dksilv4/otix-releases/blob/main/templates/README.md</Requires>
+  <Overview>Otix Node &amp; Cloud Saves companion daemon on Unraid (Rust). Lightweight daemon hosting your game ISOs, installers, repacks, ROMs, Arr/Usenet integrations, and cloud save backup sync with Otix Cloud as source of truth.</Overview>
+  <Category>MediaApp:Games Network:Web Status:Stable</Category>
+  <WebUI>http://[IP]:[PORT:8090]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/dksilv4/otix-releases/main/templates/icon.png</Icon>
+  <Description>Standalone 24/7 Rust companion daemon for Otix. Features HTTP/2 range streaming, Epic/GOG vaults, automated cloud save snapshots, and Arr/Usenet integrations with instant Claim PIN or Account Login onboarding.</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>8090</HostPort>
+        <ContainerPort>8090</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/otix-node</HostDir>
+      <ContainerDir>/config</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/games</HostDir>
+      <ContainerDir>/games</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/appdata/otix-node/saves</HostDir>
+      <ContainerDir>/saves</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/downloads</HostDir>
+      <ContainerDir>/downloads</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/Media/Movies</HostDir>
+      <ContainerDir>/movies</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/Media/TV</HostDir>
+      <ContainerDir>/shows</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/Media/Music</HostDir>
+      <ContainerDir>/music</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/user/Emulators</HostDir>
+      <ContainerDir>/emulators</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Config Name="WebUI &amp; API Port" Target="8090" Default="8090" Mode="tcp" Description="HTTP Range Request Server and Companion API Port" Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Config &amp; Appdata" Target="/config" Default="/mnt/user/appdata/otix-node" Mode="rw" Description="Persistent directory storing config.yaml, SQLite indexer cache, and vault tokens" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/otix-node</Config>
+  <Config Name="Game Library Share" Target="/games" Default="/mnt/user/games" Mode="rw" Description="Unraid share containing game ISOs, setup files, repacks, and ROMs" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/games</Config>
+  <Config Name="Cloud Save Backups" Target="/saves" Default="/mnt/user/appdata/otix-node/saves" Mode="rw" Description="Directory storing automated game save file snapshots" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/otix-node/saves</Config>
+  <Config Name="Downloads Share (Optional)" Target="/downloads" Default="/mnt/user/downloads" Mode="rw" Description="Downloads share for organizer and SABnzbd/JDownloader staging" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/downloads</Config>
+  <Config Name="Emulators Share (Optional)" Target="/emulators" Default="/mnt/user/Emulators" Mode="rw" Description="Unraid share containing emulator executables and configs" Type="Path" Display="always" Required="false" Mask="false">/mnt/user/Emulators</Config>
+  <Config Name="Movies Share (Optional)" Target="/movies" Default="/mnt/user/Media/Movies" Mode="ro" Description="Movies, scanned and matched when /movies is added as a library folder in Otix. Read only." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/Media/Movies</Config>
+  <Config Name="TV Shows Share (Optional)" Target="/shows" Default="/mnt/user/Media/TV" Mode="ro" Description="TV shows (Show/Season 01/...). Read only." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/Media/TV</Config>
+  <Config Name="Music Share (Optional)" Target="/music" Default="/mnt/user/Media/Music" Mode="ro" Description="Music (Artist/Album/...). Read only." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/Media/Music</Config>
+  <Config Name="Otix Cloud URL (OTIX_REGISTRY_URL)" Target="OTIX_REGISTRY_URL" Default="https://otix.app/api" Mode="" Description="Otix Cloud API URL (source of truth)" Type="Variable" Display="always" Required="false" Mask="false">https://otix.app/api</Config>
+  <Config Name="Public URL (OTIX_PUBLIC_URL)" Target="OTIX_PUBLIC_URL" Default="" Mode="" Description="External reverse proxy / Cloudflare Tunnel / Tailscale URL for Otix Cloud to reach this node (e.g. https://node.yourdomain.com)" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Local LAN URL (OTIX_LOCAL_URL)" Target="OTIX_LOCAL_URL" Default="http://[IP]:8090" Mode="" Description="Direct Unraid LAN URL for fast local downloads (http://[IP]:8090 with this server's address)" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Node Name (OTIX_NODE_NAME)" Target="OTIX_NODE_NAME" Default="Unraid Node" Mode="" Description="Display name for this node in Otix" Type="Variable" Display="always" Required="false" Mask="false">Unraid Node</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Unraid user ID (nobody = 99)" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Unraid group ID (users = 100)" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Description="File permission mask" Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+  <Config Name="TZ" Target="TZ" Default="UTC" Mode="" Description="Container timezone" Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
+</Container>
