@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0-prealpha.1",
+  "tagName": "v0.2.0-prealpha.1",
+  "name": "Otix 0.2.0-prealpha.1",
+  "publishedAt": "2026-12-01T03:57:02.487Z",
+  "notes": "Unsigned pre-alpha for Windows. See the release notes.",
+  "assets": [
+    {
+      "name": "Otix_0.2.0-prealpha.1_x64-setup.exe",
+      "size": 20427348,
+      "url": "https://github.com/dksilv4/otix-releases/releases/download/v0.2.0-prealpha.1/Otix_0.2.0-prealpha.1_x64-setup.exe",
+      "sha256": "4b62cd3dc3a05d3cb1f3d23e1fb0eb20aa1ec005541cee7d5e5e59e3d3a54079"
+    },
+    {
+      "name": "otix-node-windows-amd64.exe",
+      "size": 19354624,
+      "url": "https://github.com/dksilv4/otix-releases/releases/download/v0.2.0-prealpha.1/otix-node-windows-amd64.exe",
+      "sha256": "9f1c14d7d7f03bb2713213854eeda0eeac7ebdfd6bce33465dd46ac5ea63e2bb"
+    }
+  ]
+}
